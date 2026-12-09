@@ -446,6 +446,34 @@ p { margin: 0; }
   flex-shrink: 0;
 }
 
+.post-language-switch {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.post-language-switch button {
+  background: transparent;
+  border: none;
+  padding: 6px;
+  color: #999;
+  cursor: pointer;
+  font: inherit;
+}
+
+.post-language-switch button.active {
+  color: #111;
+  font-weight: 700;
+}
+
+/* Evita que el CSS existente muestre contenido oculto */
+[hidden] {
+  display: none !important;
+}
+  
+
 /* Local News Experience — case study components.
    Every rule is scoped to .lne so the theme is not affected. */
 .lne{--lne-ink:#141414;--lne-text:#2E2E2C;--lne-muted:#6E6D69;--lne-accent:#B9481A;--lne-rule:#DCDAD5;
