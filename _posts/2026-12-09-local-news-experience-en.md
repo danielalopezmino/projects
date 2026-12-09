@@ -7,6 +7,7 @@ date: 2026-12-09
 category: ui-ux
 category_label: "UI/UX"
 category_url: /ui-ux/
+listed: false
 
 cover: /assets/images/lne_cover.jpg
 cover_alt: "Redesigned local news homepage on desktop and mobile"
