@@ -6,7 +6,7 @@ layout: default
   <header class="project-header">
     <div class="container narrow">
 
-      <div class="project-header-top">
+      <div class="project-header-top{% if page.bilingual %} has-language-switch{% endif %}">
         <a class="eyebrow back-link"
            href="{{ page.category_url | default: '/' | relative_url }}">
           ← Volver a {{ page.category_label | default: 'proyectos' }}
