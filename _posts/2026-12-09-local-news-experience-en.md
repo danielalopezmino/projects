@@ -12,7 +12,7 @@ listed: false
 cover: /assets/images/lne_cover.jpg
 cover_alt: "Redesigned local news homepage on desktop and mobile"
 
-featured: true
+featured: false
 year: 2026
 client: "Local news network"
 role: "UX/UI Design, Editorial Structures, Responsive Design and Design QA"
