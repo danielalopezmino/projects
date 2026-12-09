@@ -40,3 +40,17 @@ layout: default
     <a class="next" href="{{ '/' | relative_url }}"><span>Explorar otras disciplinas</span><strong>Ver portafolio completo</strong></a>
   </nav>
 </article>
+
+{% if page.bilingual %}
+  <div class="post-language-switch">
+    <button type="button" class="active"
+            data-lang="es" aria-pressed="true">
+      ES
+    </button>
+    <span>/</span>
+    <button type="button" data-lang="en"
+            aria-pressed="false">
+      EN
+    </button>
+  </div>
+{% endif %}
