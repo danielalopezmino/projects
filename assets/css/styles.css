@@ -472,7 +472,58 @@ p { margin: 0; }
 [hidden] {
   display: none !important;
 }
+
   
+.project-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.post-language-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.post-language-switch button {
+  background: transparent;
+  border: none;
+  padding: 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: #999;
+  cursor: pointer;
+}
+
+.post-language-switch button.active {
+  color: #161616;
+  font-weight: 700;
+}
+
+.post-language-switch button:hover {
+  color: #161616;
+}
+
+.post-language-switch span {
+  color: #bbb;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .project-header-top {
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
 
 /* Local News Experience — case study components.
    Every rule is scoped to .lne so the theme is not affected. */
