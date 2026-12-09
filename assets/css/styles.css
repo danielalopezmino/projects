@@ -667,62 +667,82 @@ dialog.lne-viewer .vscroll img{display:block;margin:0 auto;max-width:min(100%,14
 }
 
 
-/* Header del proyecto y selector de idioma */
 
-.project-header-top {
+/* ==================================
+   LANGUAGE SWITCH — PROJECT POSTS
+================================== */
+
+.project-header .project-header-top {
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
   gap: 20px;
   margin-bottom: 36px;
 }
 
+/* Enlace de regreso, a la izquierda */
 .project-header-top .back-link {
-  margin: 0;
-}
-
-.post-language-switch {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 3px;
-  border: 1px solid #d6d0c6;
-  border-radius: 100px;
-  flex-shrink: 0;
+  margin: 0;
+  width: auto;
+  flex: 0 1 auto;
 }
 
+/* Selector de idioma, a la derecha */
+.project-header-top .post-language-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  margin-left: auto;
+  flex: 0 0 auto;
+
+  padding: 4px;
+  border: 1px solid #d6d0c6;
+  border-radius: 100px;
+}
+
+/* Botones */
 .post-language-switch button {
   appearance: none;
-  border: none;
   background: transparent;
-  color: #77736d;
+  border: none;
   border-radius: 100px;
+
   padding: 7px 12px;
+  color: #77736d;
   font-family: "DM Sans", sans-serif;
   font-size: 12px;
   font-weight: 600;
   line-height: 1;
+
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
 }
 
+/* Idioma seleccionado */
 .post-language-switch button.active {
   background: #24211f;
-  color: #fff;
+  color: #ffffff;
 }
 
+/* Ocultar separador */
+.post-language-switch span {
+  display: none;
+}
+
+/* Accesibilidad */
 .post-language-switch button:focus-visible {
   outline: 2px solid #24211f;
   outline-offset: 3px;
 }
 
-/* Ocultar la barra separadora / */
-.post-language-switch span {
-  display: none;
-}
-
+/* Móvil */
 @media (max-width: 600px) {
-  .project-header-top {
+  .project-header .project-header-top {
     gap: 12px;
     margin-bottom: 28px;
   }
