@@ -1,32 +1,86 @@
+
 ---
 layout: default
 ---
 <article class="project-detail">
+
   <header class="project-header">
     <div class="container narrow">
-      <a class="eyebrow back-link" href="{{ page.category_url | default: '/' | relative_url }}">← Volver a {{ page.category_label | default: 'proyectos' }}</a>
-      <p class="eyebrow">{{ page.category_label }}{% if page.year %} · {{ page.year }}{% endif %}</p>
-      <h1>{{ page.title }}</h1>
-      <p class="project-lead">{{ page.description }}</p>
+
+      <div class="project-header-top">
+        <a class="eyebrow back-link"
+           href="{{ page.category_url | default: '/' | relative_url }}">
+          ← Volver a {{ page.category_label | default: 'proyectos' }}
+        </a>
+
+        {% if page.bilingual %}
+        <div class="post-language-switch" aria-label="Seleccionar idioma">
+          <button type="button" class="active"
+                  data-lang="es" aria-pressed="true">ES</button>
+          <span aria-hidden="true">/</span>
+          <button type="button"
+                  data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        {% endif %}
+      </div>
+
+      <p class="eyebrow">
+        <span data-es="{{ page.category_label | escape }}"
+              data-en="{{ page.category_label_en | default: page.category_label | escape }}">
+          {{ page.category_label }}
+        </span>
+        {% if page.year %} · {{ page.year }}{% endif %}
+      </p>
+
+      <h1 data-es="{{ page.title | escape }}"
+          data-en="{{ page.title_en | default: page.title | escape }}">
+        {{ page.title }}
+      </h1>
+
+      <p class="project-lead"
+         data-es="{{ page.description | escape }}"
+         data-en="{{ page.description_en | default: page.description | escape }}">
+        {{ page.description }}
+      </p>
 
       <dl class="project-meta">
         {% if page.client %}
-          <div><dt>Cliente</dt><dd>{{ page.client }}</dd></div>
+        <div>
+          <dt data-es="Cliente" data-en="Client">Cliente</dt>
+          <dd data-es="{{ page.client | escape }}"
+              data-en="{{ page.client_en | default: page.client | escape }}">
+            {{ page.client }}
+          </dd>
+        </div>
         {% endif %}
+
         {% if page.role %}
-          <div><dt>Rol</dt><dd>{{ page.role }}</dd></div>
+        <div>
+          <dt data-es="Rol" data-en="Role">Rol</dt>
+          <dd data-es="{{ page.role | escape }}"
+              data-en="{{ page.role_en | default: page.role | escape }}">
+            {{ page.role }}
+          </dd>
+        </div>
         {% endif %}
+
         {% if page.tools %}
-          <div><dt>Herramientas</dt><dd>{{ page.tools }}</dd></div>
+        <div>
+          <dt data-es="Herramientas" data-en="Tools">Herramientas</dt>
+          <dd>{{ page.tools }}</dd>
+        </div>
         {% endif %}
       </dl>
+
     </div>
   </header>
 
   {% if page.cover %}
-    <div class="container project-cover-wrap">
-      <img class="project-cover" src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | default: page.title | escape }}">
-    </div>
+  <div class="container project-cover-wrap">
+    <img class="project-cover"
+         src="{{ page.cover | relative_url }}"
+         alt="{{ page.cover_alt | default: page.title | escape }}">
+  </div>
   {% endif %}
 
   <div class="container article-layout">
@@ -35,26 +89,20 @@ layout: default
     </div>
   </div>
 
-  <nav class="container project-pagination" aria-label="Navegación del portafolio">
-    <a href="{{ page.category_url | default: '/' | relative_url }}"><span>Más trabajos relacionados</span><strong>Ver {{ page.category_label | default: 'esta categoría' }}</strong></a>
-    <a class="next" href="{{ '/' | relative_url }}"><span>Explorar otras disciplinas</span><strong>Ver portafolio completo</strong></a>
+  <nav class="container project-pagination"
+       aria-label="Navegación del portafolio">
+    <a href="{{ page.category_url | default: '/' | relative_url }}">
+      <span>Más trabajos relacionados</span>
+      <strong>Ver {{ page.category_label | default: 'esta categoría' }}</strong>
+    </a>
+    <a class="next" href="{{ '/' | relative_url }}">
+      <span>Explorar otras disciplinas</span>
+      <strong>Ver portafolio completo</strong>
+    </a>
   </nav>
+
 </article>
 
 {% if page.bilingual %}
-  <div class="post-language-switch">
-    <button type="button" class="active"
-            data-lang="es" aria-pressed="true">
-      ES
-    </button>
-    <span>/</span>
-    <button type="button" data-lang="en"
-            aria-pressed="false">
-      EN
-    </button>
-  </div>
-{% endif %}
-
-{% if page.bilingual %}
-  <script src="{{ '/assets/js/post-language.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/post-language.js' | relative_url }}" defer></script>
 {% endif %}
