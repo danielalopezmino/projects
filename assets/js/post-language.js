@@ -1,27 +1,29 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const languageSwitch = document.querySelector(
-    ".post-language-switch"
-  );
 
+document.addEventListener("DOMContentLoaded", () => {
+  const languageSwitch = document.querySelector(".post-language-switch");
   if (!languageSwitch) return;
 
-  const buttons = languageSwitch.querySelectorAll(
-    "button[data-lang]"
-  );
+  const buttons = languageSwitch.querySelectorAll("button[data-lang]");
 
   function setLanguage(lang) {
-    document.querySelectorAll("[data-post-lang]")
-      .forEach(section => {
-        section.hidden = section.dataset.postLang !== lang;
-      });
+    // Traducciones breves del encabezado
+    document.querySelectorAll("[data-es][data-en]").forEach(el => {
+      el.textContent = el.getAttribute(`data-${lang}`);
+    });
 
+    // Contenido completo del post
+    document.querySelectorAll("[data-post-lang]").forEach(section => {
+      section.hidden = section.dataset.postLang !== lang;
+    });
+
+    // Estado de los botones
     buttons.forEach(button => {
       const active = button.dataset.lang === lang;
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", String(active));
     });
 
-    languageSwitch.setAttribute("data-current-lang", lang);
+    document.documentElement.lang = lang;
   }
 
   buttons.forEach(button => {
